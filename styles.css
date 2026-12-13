@@ -1,0 +1,213 @@
+/* =====================================================
+   Amina Namono, PORTFOLIO - styles.css
+   Palette: navy #142F5A + orange #E86B0F (UFIT theme)
+   Change the two variables below to re-theme the site.
+   ===================================================== */
+:root {
+  --navy: #142F5A;
+  --navy-dark: #0F2446;
+  --orange: #E86B0F;
+  --bg: #FFFFFF;
+  --bg-alt: #EEF2F8;
+  --text: #222222;
+  --muted: #595659;
+  --card: #FFFFFF;
+  --border: #C9D4E6;
+  --radius: 12px;
+  --max: 1100px;
+}
+
+/* Dark theme: only variables change, layout stays the same */
+body.dark {
+  --bg: #0E1B30;
+  --bg-alt: #14263F;
+  --text: #EEF2F8;
+  --muted: #B9C4D6;
+  --card: #1B3358;
+  --border: #2E4A75;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+img { max-width: 100%; }
+
+/* ===== Header / nav ===== */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--orange);
+}
+.nav {
+  display: flex; align-items: center;
+  justify-content: space-between; min-height: 64px;
+}
+.logo {
+  color: #FFFFFF; text-decoration: none;
+  font-size: 1.6rem; font-weight: 800;
+}
+.logo span { color: var(--orange); }
+
+.nav-links {
+  display: flex; gap: 22px; align-items: center;
+  list-style: none;
+}
+.nav-links a {
+  color: #DDE8F5; text-decoration: none; font-weight: 600;
+}
+.nav-links a:hover, .nav-links a:focus { color: #FFC99A; }
+
+.menu-btn {
+  display: none; background: none; border: 0;
+  color: #FFFFFF; font-size: 1.7rem; cursor: pointer;
+}
+.theme-btn {
+  background: var(--orange); color: #FFFFFF; border: 0;
+  padding: 8px 14px; border-radius: 999px;
+  font-weight: 700; cursor: pointer;
+}
+
+/* ===== Hero ===== */
+.hero {
+  background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+  color: #FFFFFF; padding: 84px 0 64px;
+}
+.hero-kicker { color: #FFC99A; font-weight: 700; letter-spacing: 1px; }
+.hero h1 { font-size: 2.8rem; line-height: 1.15; margin: 8px 0; }
+.hero h2 { font-size: 1.5rem; color: #FFC99A; font-weight: 600; }
+.hero-text { max-width: 620px; margin: 16px 0 24px; color: #DDE8F5; }
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 12px 22px;
+  border-radius: 999px; font-weight: 700;
+  text-decoration: none; border: 2px solid transparent;
+  cursor: pointer; font-size: 1rem;
+}
+.btn-primary { background: var(--orange); color: #FFFFFF; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-outline { border-color: #FFFFFF; color: #FFFFFF; background: none; }
+.btn-outline:hover { background: rgba(255, 255, 255, 0.12); }
+
+.hero-stats {
+  display: flex; gap: 36px; list-style: none;
+  margin-top: 40px; flex-wrap: wrap;
+}
+.hero-stats strong { display: block; font-size: 1.5rem; color: #FFC99A; }
+.hero-stats span { color: #DDE8F5; font-size: 0.9rem; }
+
+/* ===== Sections ===== */
+.section { padding: 64px 0; }
+.section-alt { background: var(--bg-alt); }
+.section-title { color: var(--navy); font-size: 1.9rem; margin-bottom: 14px; }
+body.dark .section-title { color: #FFC99A; }
+.section-intro { color: var(--muted); max-width: 640px; margin-bottom: 20px; }
+
+/* About */
+.about-grid {
+  display: grid; grid-template-columns: 220px 1fr;
+  gap: 32px; align-items: center;
+}
+.avatar {
+  width: 220px; height: 220px; border-radius: 50%;
+  background: var(--navy); color: #FFFFFF;
+  display: grid; place-items: center;
+  font-size: 4rem; font-weight: 800;
+  border: 6px solid var(--orange);
+}
+.about-grid p { margin-bottom: 14px; }
+
+/* Cards (skills + projects share this grid) */
+.card-grid {
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-top: 22px;
+}
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px;
+}
+.card h3 { color: var(--navy); margin-bottom: 8px; }
+body.dark .card h3 { color: #FFC99A; }
+.card p { color: var(--muted); }
+
+.bar {
+  height: 10px; background: var(--bg-alt);
+  border-radius: 999px; margin-top: 14px; overflow: hidden;
+}
+.bar span {
+  display: block; height: 100%; width: var(--level);
+  background: var(--orange); border-radius: 999px;
+}
+
+/* Project filter */
+.filter-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 9px 18px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--navy); background: none;
+  color: var(--navy); font-weight: 700;
+}
+body.dark .filter-btn { border-color: #FFC99A; color: #FFC99A; }
+.filter-btn.active { background: var(--orange); border-color: var(--orange); color: #FFFFFF; }
+
+.project-tag {
+  display: inline-block; font-size: 0.78rem; font-weight: 700;
+  background: var(--bg-alt); color: var(--navy);
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.empty-msg { color: var(--muted); margin-top: 18px; }
+
+/* Contact */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 36px;
+}
+.contact-list { list-style: none; margin-top: 16px; }
+.contact-list li { margin-bottom: 8px; }
+
+form label { display: block; font-weight: 700; margin: 14px 0 6px; }
+form input, form textarea {
+  width: 100%; padding: 12px; border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--card); color: var(--text);
+  font: inherit;
+}
+form input:focus, form textarea:focus {
+  outline: 2px solid var(--orange); border-color: var(--orange);
+}
+.error { color: #C81E1E; min-height: 1.2em; font-size: 0.9rem; }
+.success { color: #177245; font-weight: 700; margin-top: 12px; }
+body.dark .success { color: #7BE3A8; }
+form .btn { margin-top: 10px; }
+
+/* Footer */
+.site-footer {
+  background: var(--navy); color: #DDE8F5;
+  padding: 28px 0; text-align: center;
+}
+.site-footer a { color: #FFC99A; }
+
+/* ===== Small screens ===== */
+@media (max-width: 760px) {
+  .menu-btn { display: block; }
+  .nav-links {
+    display: none; position: absolute;
+    top: 64px; left: 0; right: 0;
+    background: var(--navy); flex-direction: column;
+    align-items: flex-start; padding: 16px 20px 22px; gap: 14px;
+  }
+  .nav-links.open { display: flex; }
+  .hero { padding: 56px 0 48px; }
+  .hero h1 { font-size: 2.1rem; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .avatar { width: 160px; height: 160px; font-size: 3rem; margin: 0 auto; }
+}
